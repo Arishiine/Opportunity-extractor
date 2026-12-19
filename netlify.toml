@@ -1,3 +1,9 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+
+[build.environment]
+  # These are non-sensitive config values that intentionally appear in the code
+  # (the sheet link, the default tab name, the default model). Real secrets
+  # (APP_PASSWORD, GEMINI_API_KEY, GOOGLE_SERVICE_ACCOUNT_JSON) are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SHEET_ID,SHEET_TAB,GEMINI_MODEL"
